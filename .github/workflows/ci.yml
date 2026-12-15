@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Rule book intact
-        run: python -m pipcustoms rules | tail -1 | grep -q "42 rules"
+        run: python -m pipcustoms rules 2>&1 | tail -1 | grep -q "42 rules"
       - name: Exit-code contract (DENIED demo)
         run: |
           set +e
