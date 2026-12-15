@@ -129,7 +129,8 @@ def test_report_missing_parent(tmp_path):
 def test_rules_command():
     r = run(["rules"])
     assert r.returncode == 0
-    assert "42 rules" in r.stderr
+    # the count is the LAST line of stdout so pipe consumers see it
+    assert r.stdout.strip().splitlines()[-1].strip() == "42 rules"
     assert "CONTROL-CHARS" in r.stdout
 
 

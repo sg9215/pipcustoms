@@ -88,7 +88,7 @@ def _cmd_rules(args) -> int:
     else:
         for rid, sev, scope, summary in REGISTRY:
             print("%-22s %-6s %-11s %s" % (rid, sev, scope, summary))
-        print("%d rules" % len(REGISTRY), file=sys.stderr)
+        print("%d rules" % len(REGISTRY))
     return 0
 
 
